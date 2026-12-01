@@ -171,19 +171,61 @@
     for (var k = 0; k < prn.length; k++) prn[k] = Math.random();
     patch = {
       type: 'patch', color: PAPER, hi: '#FFFFFF', lo: '#DAD8CF', abs: true,
-      ang: -0.02, flip: false, bend: 0,
+      ang: 0, flip: false, bend: 0,
       start: TL.logoStart - 0.1, dur: 0.36, rn: prn, baked: null
     };
     queue = strokes.concat([patch]);
   }
 
+  /* ロゴ画像の「図柄そのもの」の範囲（画像全体に対する比率）を測る。画像の余白は左右非対称なため、
+     白いパレットは画像の枠ではなく図柄を基準に作る */
+  var logoBox = null;
+  function measureLogo() {
+    if (logoBox) return logoBox;
+    if (!logo || !logo.complete || !logo.naturalWidth) return null;
+    try {
+      var w = 240, h = Math.max(1, Math.round(w * logo.naturalHeight / logo.naturalWidth));
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var g = c.getContext('2d', { willReadFrequently: true });
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, w, h);
+      g.drawImage(logo, 0, 0, w, h);
+      var d = g.getImageData(0, 0, w, h).data;
+      var x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          var i = (y * w + x) * 4;
+          if (d[i] < 215 || d[i + 1] < 215 || d[i + 2] < 215) {
+            if (x < x0) x0 = x; if (x > x1) x1 = x;
+            if (y < y0) y0 = y; if (y > y1) y1 = y;
+          }
+        }
+      }
+      if (x1 < 0) return null;
+      logoBox = { x0: x0 / w, y0: y0 / h, x1: (x1 + 1) / w, y1: (y1 + 1) / h, ratio: logo.naturalHeight / logo.naturalWidth };
+    } catch (e) { logoBox = null; }
+    return logoBox;
+  }
+
   function setupPatch() {
     var lw = Math.min(W * 0.84, 640);
-    var lh = lw * 0.667;
-    patch.lenPx = lw * 0.8;                     // ロゴ実寸（画像の余白を除いた範囲）に合わせる
-    patch.widPx = lh * 0.92;
-    patch.cxPx = W / 2;
-    patch.cyPx = H / 2;
+    var box = measureLogo();
+    var lh = lw * (box ? box.ratio : 0.667);
+    var ix = (W - lw) / 2, iy = (H - lh) / 2;                      // 画像の左上
+    var cx0, cy0, cx1, cy1;
+    if (box) {
+      cx0 = ix + box.x0 * lw; cx1 = ix + box.x1 * lw;
+      cy0 = iy + box.y0 * lh; cy1 = iy + box.y1 * lh;
+    } else {                                                        // 画像未読込時の代替（中央基準・左右対称）
+      cx0 = W / 2 - lw * 0.3; cx1 = W / 2 + lw * 0.3;
+      cy0 = H / 2 - lh * 0.4; cy1 = H / 2 + lh * 0.4;
+    }
+    var pad = clamp((cy1 - cy0) * 0.13, 24, 60);                    // 上下左右ぜんぶ同じ余白
+    patch.lenPx = (cx1 - cx0) + pad * 2;
+    patch.widPx = (cy1 - cy0) + pad * 2;
+    patch.cxPx = (cx0 + cx1) / 2;                                   // パレットの中心＝図柄の中心
+    patch.cyPx = (cy0 + cy1) / 2;
   }
 
   /* ストロークの幾何（中心・方向・曲がり。画面外へはみ出さないよう、長さの縮小→位置の補正の順で収める） */
@@ -384,7 +426,8 @@
     /* 輪郭：パレットナイフで押し広げた塊（縁は直線的、先端は絵の具が盛り上がって丸い） */
     function wob(x, ph, a) { return a * (Math.sin(x * 0.045 + ph) * 0.6 + Math.sin(x * 0.11 + ph * 2.3) * 0.4); }
     var ph1 = r() * 6, ph2 = r() * 6, ph3 = r() * 6, ph4 = r() * 6;
-    var bulge = Wd * (0.04 + r() * 0.05);
+    var isPatch = s.type === 'patch';
+    var bulge = isPatch ? 0 : Wd * (0.04 + r() * 0.05);          // パレットは左右対称（先端の盛り上がりなし）
     var x, y;
     c.save();
     c.shadowColor = 'rgba(0,0,0,0.14)';
@@ -400,7 +443,7 @@
     c.quadraticCurveTo(L, h, L - rc, h);
     for (x = L - rc; x >= rc; x -= 10) c.lineTo(x, h + wob(x, ph3, 1.2));
     c.quadraticCurveTo(0, h, 0, h - rc);
-    for (y = h - rc; y >= -h + rc; y -= 8) c.lineTo(wob(y, ph4, 2.6), y);
+    for (y = h - rc; y >= -h + rc; y -= 8) c.lineTo(wob(y, ph4, isPatch ? 1 : 2.6), y);
     c.quadraticCurveTo(0, -h, rc, -h);
     c.closePath();
     c.fill();
@@ -411,7 +454,8 @@
     var K = Math.round(Wd / 7) + 6;
     for (i = 0; i < K; i++) {
       var yy = -h * 0.92 + r() * h * 1.84;
-      var x0 = r() * 0.35 * L, x1 = L * (0.55 + r() * 0.45);
+      var x0 = isPatch ? r() * 0.12 * L : r() * 0.35 * L;
+      var x1 = isPatch ? L * (0.88 + r() * 0.12) : L * (0.55 + r() * 0.45);   // パレットの筋は左右とも端近くまで
       c.strokeStyle = r() < 0.5 ? shade(col, (0.1 + r() * 0.12) * amt) : shade(col, -(0.08 + r() * 0.14) * amt);
       c.lineWidth = 0.8 + r() * 2.4;
       c.beginPath();
@@ -430,7 +474,8 @@
     c.setLineDash([60, 8]);
     c.beginPath(); c.moveTo(rc, -lit * (h - 2.4)); c.lineTo(L - rc, -lit * (h - 2.4)); c.stroke();
 
-    /* 先端に盛り上がった絵の具の稜線とダマ */
+    /* 先端に盛り上がった絵の具の稜線とダマ（パレットは左右対称にするため描かない） */
+    if (!isPatch) {
     c.strokeStyle = hi;
     c.lineWidth = 3;
     c.setLineDash([20, 5, 8, 4]);
@@ -442,10 +487,12 @@
       c.arc(L - 4 - r() * 14, (r() - 0.5) * (Wd - rc * 2), 1.4 + r() * 2.2, 0, TAU);
       c.fill();
     }
+    }
     c.restore();
   }
 
   function bake(s) {
+    if (s.type === 'patch') setupPatch();
     var g = geom(s, F);
     var knife = s.type !== 'brush';
     var tmax = knife ? 1.0 : 1.1;
