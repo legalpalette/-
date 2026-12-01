@@ -1,7 +1,9 @@
 (function () {
   'use strict';
 
-  var PLAY_ONCE_PER_SESSION = false;
+  /* true: 同じタブ（セッション）では初回のみ再生。false: 毎回再生。
+     ※ index.html の <head> 内インラインスクリプトも同じキー 'openingPlayed' を見ています */
+  var PLAY_ONCE_PER_SESSION = true;
 
   var TAU = Math.PI * 2;
   var PALETTE = ['#00B4D8', '#2B59C3', '#E63973', '#FFB703', '#2A9D8F', '#8338EC'];

@@ -40,16 +40,23 @@
   var toggle = document.getElementById('nav-toggle');
   var burger = document.querySelector('.nav-burger');
 
+  /* チェックボックス自体を「ボタン」として公開（キーボードで操作可能）。
+     見た目用の <label> はスクリーンリーダーから隠す */
   function syncBurger() {
     if (!burger || !toggle) return;
     var open = toggle.checked;
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
   }
 
   if (toggle && burger) {
-    burger.setAttribute('role', 'button');
-    burger.setAttribute('aria-controls', 'site-nav');
+    toggle.setAttribute('role', 'button');
+    toggle.setAttribute('aria-controls', 'site-nav');
+    burger.setAttribute('aria-hidden', 'true');
+    burger.removeAttribute('aria-label');
+    toggle.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); toggle.checked = !toggle.checked; syncBurger(); }
+    });
     var navEl = document.querySelector('.site-nav');
     if (navEl && !navEl.id) navEl.id = 'site-nav';
     syncBurger();

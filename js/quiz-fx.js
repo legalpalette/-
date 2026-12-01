@@ -33,14 +33,38 @@
   /* 16タイプ → テーマカラー（絵の具パレット）と、その上に載せる文字色 */
   var NAVY = '#14213D', WHITE = '#FFFFFF';
   var THEMES = {
-    OLSP: ['#2B59C3', WHITE], OLCP: ['#8338EC', WHITE], OLSB: ['#8338EC', WHITE], OESP: ['#2A9D8F', WHITE],
+    OLSP: ['#2B59C3', WHITE], OLCP: ['#8338EC', WHITE], OLSB: ['#8338EC', WHITE], OESP: ['#1F7F73', WHITE],
     ILCB: ['#FFB703', NAVY],  OLCB: ['#2B59C3', WHITE], ILSB: ['#00B4D8', NAVY],  OESB: ['#FFB703', NAVY],
-    IECP: ['#E63973', WHITE], ILCP: ['#00B4D8', NAVY],  IESB: ['#2A9D8F', WHITE], IESP: ['#E63973', WHITE],
-    IECB: ['#FFB703', NAVY],  OECB: ['#8338EC', WHITE], ILSP: ['#E63973', WHITE], OECP: ['#2B59C3', WHITE]
+    IECP: ['#D12F68', WHITE], ILCP: ['#00B4D8', NAVY],  IESB: ['#1F7F73', WHITE], IESP: ['#D12F68', WHITE],
+    IECB: ['#FFB703', NAVY],  OECB: ['#8338EC', WHITE], ILSP: ['#D12F68', WHITE], OECP: ['#2B59C3', WHITE]
   };
   var AXIS_LABEL = { O: '組織', I: '独立', L: '論理', E: '共感', S: '安定', C: '挑戦', P: '公益', B: 'ビジネス' };
 
   function rand(a, b) { return a + Math.random() * (b - a); }
+
+  /* ---------- 結果画像：軽量版（images/characters/web/*.jpg）を読み込む ----------
+     quiz.js は無変更のまま、<img id="result-image"> の src 設定だけを書き換える。
+     万一軽量版が無い場合は元のPNGへ自動で戻す。 */
+  (function () {
+    var img = $('result-image');
+    if (!img) return;
+    var desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (!desc || !desc.set) return;
+    Object.defineProperty(img, 'src', {
+      configurable: true,
+      get: function () { return desc.get.call(this); },
+      set: function (v) {
+        var lite = String(v).replace(/images\/characters\/(\d+)\.png/, 'images/characters/web/$1.jpg');
+        if (lite !== v) {
+          var orig = v;
+          var self = this;
+          var once = function () { self.removeEventListener('error', once); desc.set.call(self, orig); };
+          this.addEventListener('error', once);
+        }
+        desc.set.call(this, lite);
+      }
+    });
+  })();
 
   /* ---------- 進捗バー：現在地の色を先端のドットに ---------- */
   function colorAt(p) {
@@ -173,6 +197,13 @@
     }
 
     resultScreen.classList.add('fx-result');
+
+    /* スクリーンリーダー／キーボード利用者のため、結果の見出しへフォーカスを移す */
+    var heading = $('result-title');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      try { heading.focus({ preventScroll: true }); } catch (e) { /* noop */ }
+    }
 
     /* 結果カードが画面外なら、頭がそろう位置まで滑らかに寄せる */
     var r = resultScreen.getBoundingClientRect();

@@ -12,6 +12,11 @@
 <meta property="og:url" content="https://legalpalette.jp/">
 <meta property="og:site_name" content="リーガルパレット関西">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://legalpalette.jp/images/og-default.jpg">
+<meta name="twitter:image" content="https://legalpalette.jp/images/og-default.jpg">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +27,10 @@
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
-  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  /* オープニングは「同じタブでの初回訪問時のみ」再生（js/opening.js の PLAY_ONCE_PER_SESSION と連動） */
+  var played = false;
+  try { played = sessionStorage.getItem('openingPlayed') === '1'; } catch (e) {}
+  if (!played && (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     root.classList.add('js-opening');
     setTimeout(function () { root.classList.remove('js-opening'); }, 7000);
   }
@@ -40,7 +48,7 @@
   <div id="opening-grain"></div>
   <canvas id="opening-canvas" aria-hidden="true"></canvas>
   <div id="opening-glow" aria-hidden="true"></div>
-  <img id="opening-logo" src="images/logo-full.png" alt="リーガルパレット関西">
+  <img id="opening-logo" src="images/logo-full-1100.jpg" alt="リーガルパレット関西">
   <button type="button" id="opening-skip" aria-label="オープニングアニメーションをスキップ">SKIP <span aria-hidden="true">→</span></button>
 </div>
 
@@ -50,7 +58,7 @@
   <div class="header-inner">
     <a href="#top" class="logo">
       <span class="logo-mark" aria-hidden="true">
-        <img src="images/logo.png" alt="" width="32" height="32">
+        <img src="images/logo-96.png" alt="" width="32" height="32">
       </span>
       <span class="logo-text">リーガルパレット関西</span>
     </a>
@@ -206,7 +214,7 @@
 
         <a href="blog/summer-clerk-thank-you-email.html" class="rv-card" data-reveal data-tilt>
           <div class="rv-media">
-            <img src="images/blog/summer-clerk-thank-you-email.png" alt="サマークラーク後にお礼メールを書くロースクール生のイラスト" loading="lazy">
+            <img src="images/blog/web/summer-clerk-thank-you-email.jpg" alt="サマークラーク後にお礼メールを書くロースクール生のイラスト" loading="lazy">
             <span class="rv-badge">BLOG</span>
           </div>
           <div class="rv-body">
@@ -219,7 +227,7 @@
 
         <a href="blog/summer-clerk-items-guide.html" class="rv-card" data-reveal data-tilt>
           <div class="rv-media">
-            <img src="images/blog/summer-clerk-items-guide.png" alt="サマークラークの持ち物（ノートパソコン、六法全書、手帳、ペン）を並べたイラスト" loading="lazy">
+            <img src="images/blog/web/summer-clerk-items-guide.jpg" alt="サマークラークの持ち物（ノートパソコン、六法全書、手帳、ペン）を並べたイラスト" loading="lazy">
             <span class="rv-badge">BLOG</span>
           </div>
           <div class="rv-body">
@@ -332,7 +340,7 @@
           <p class="type-en">インハウス・組織内弁護士志向</p>
           <p class="type-desc">安定した経営視点で事業会社の内側からビジネスをリードする、バランス・専門追求型。</p>
         </div>
-        <div class="type-card" style="--vivid:#E63973" data-reveal data-tilt>
+        <div class="type-card" style="--vivid:#D12F68" data-reveal data-tilt>
           <span class="type-badge">TYPE ⑮</span>
           <h3>地域密着型法務</h3>
           <p class="type-en">一般民事・地域密着志向</p>
@@ -436,7 +444,7 @@
     <div class="footer-bottom-inner">
       <div class="footer-brand">
         <span class="logo-mark" aria-hidden="true">
-          <img src="images/logo.png" alt="" width="26" height="26">
+          <img src="images/logo-96.png" alt="" width="26" height="26">
         </span>
         <span>リーガルパレット関西</span>
       </div>

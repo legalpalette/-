@@ -158,7 +158,7 @@
   font-family: var(--font-label);
   font-size: 0.8rem;
   letter-spacing: 0.22em;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 .quiz-qtext {
   font-size: clamp(1.15rem, 2.4vw, 1.45rem);
@@ -206,7 +206,7 @@
 .quiz-scale-btn:nth-child(5):hover { background: #B9C7EA; border-color: #B9C7EA; }
 .quiz-scale-btn:nth-child(6):hover { background: #7C98D8; border-color: #7C98D8; box-shadow: 0 12px 20px -10px rgba(43, 89, 195, 0.6); }
 .quiz-scale-btn:nth-child(7):hover { background: #2B59C3; border-color: #2B59C3; box-shadow: 0 14px 22px -10px rgba(43, 89, 195, 0.7); }
-.quiz-scale-labels span:first-child { color: var(--color-accent); }
+.quiz-scale-labels span:first-child { color: var(--color-accent-ink); }
 .quiz-scale-labels span:last-child { color: var(--c-royal); }
 
 /* 回答時に飛び散るしずく */
@@ -293,7 +293,7 @@
   font-size: 1.7rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--theme);
+  color: var(--color-primary);
 }
 .result-code small {
   font-size: 0.66rem;
@@ -365,7 +365,11 @@
   color: var(--color-text);
   line-height: 2;
 }
-.quiz-result-desc strong { color: var(--theme); filter: brightness(0.85); }
+.quiz-result-desc strong {
+  color: var(--color-primary);
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--theme) 45%, transparent) 62%);
+  padding: 0 2px;
+}
 
 #result-screen .quiz-cta .btn-primary {
   --fill-a: var(--theme);

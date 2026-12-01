@@ -198,7 +198,7 @@
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.1em;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
   margin-bottom: 14px;
 }
 
@@ -442,7 +442,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.28em;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
   margin-bottom: 22px;
 }
 .values-heading::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
@@ -567,7 +567,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   letter-spacing: 0.06em;
   color: var(--color-text-light);
 }
-.rv-meta span:first-child { color: var(--color-accent); }
+.rv-meta span:first-child { color: var(--color-accent-ink); }
 
 .rv-firm { font-size: 0.84rem; font-weight: 700; color: var(--color-primary); }
 
@@ -876,7 +876,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
   margin-bottom: 18px;
   transition: color 0.5s ease 0.1s;
 }
@@ -955,7 +955,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 .faq-item summary::after {
   content: "";
@@ -986,7 +986,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   margin-left: 52px;
 }
 .faq-item p a {
-  color: var(--color-accent);
+  color: var(--color-accent-ink);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
