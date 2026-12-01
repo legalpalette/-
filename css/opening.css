@@ -14,7 +14,7 @@ html.js-opening #opening {
   z-index: 10000;
   overflow: hidden;
   isolation: isolate;
-  background: #FAF9F6;
+  background: #F9F9F7;
   will-change: transform;
 }
 
@@ -27,37 +27,21 @@ html.js-opening #opening {
   height: 100%;
 }
 
-#opening-paper { background: #FAF9F6; }
+#opening-paper { background: #F9F9F7; }
 
+/* キャンバス地の織り目：絵の具の上にもごく薄く重ねて、全体を一枚の画布に見せる */
 #opening-grain {
   opacity: 0;
   background-repeat: repeat;
-  background-size: 180px 180px;
+  background-size: 96px 96px;
+  pointer-events: none;
   animation: openingGrain 0.3s ease-out forwards;
 }
 
-@keyframes openingGrain { to { opacity: 1; } }
+@keyframes openingGrain { to { opacity: 0.85; } }
 
 #opening-canvas {
   display: block;
-  mix-blend-mode: multiply;
-}
-
-#opening-glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--logo-w) * 2);
-  aspect-ratio: 3 / 2;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.25);
-  background: radial-gradient(
-    ellipse closest-side,
-    #FAF9F6 0%,
-    #FAF9F6 60%,
-    rgba(250, 249, 246, 0) 100%
-  );
-  pointer-events: none;
 }
 
 #opening-logo {

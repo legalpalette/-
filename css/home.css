@@ -51,7 +51,7 @@
 }
 .section-dark .bg-word { -webkit-text-stroke-color: rgba(255, 255, 255, 0.16); }
 
-.home .section { position: relative; isolation: isolate; overflow: clip; }
+.home .section { position: relative; isolation: isolate; overflow: hidden; overflow: clip; }   /* hidden は clip 非対応ブラウザ用 */
 
 .section.section-dark { background: var(--color-primary); color: #FAF9F6; }
 .section-dark .section-title { color: #fff; }
@@ -1010,8 +1010,21 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   .faq-head { position: static; }
 }
 
+@media (max-width: 768px) {
+  /* 背景の巨大英字は画面幅内に収める */
+  .bg-word { font-size: 14vw; right: 0; translate: calc(var(--p, 0) * -3vw) 0; }
+  .lead-scroll { font-size: 1.02rem; line-height: 2; }
+  .hero-jp { font-size: clamp(1.4rem, 6.2vw, 1.9rem); }
+  .hero-tagline { font-size: 0.98rem; }
+  .hero-lead { font-size: 0.95rem; }
+  .mvv-card h3 { font-size: 1.12rem; }
+  .mvv-card p, .value-card p:last-child, .firm-card p, .type-desc, .rv-excerpt { font-size: 0.95rem; }
+  .firm-card h3, .type-card h3, .value-card h3 { font-size: 1.1rem; }
+  .rv-title { font-size: 1.02rem; }
+}
+
 @media (max-width: 600px) {
-  .hero-en { font-size: clamp(3.4rem, 15.5vw, 6rem); }
+  .hero-en { font-size: clamp(3.2rem, 15vw, 5.8rem); }
   .hero-eyebrow { font-size: 0.76rem; letter-spacing: 0.08em; gap: 10px; }
   .hero-eyebrow::before { width: 28px; flex-shrink: 0; }
   .type-grid { grid-template-columns: 1fr; }

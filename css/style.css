@@ -67,8 +67,16 @@ body {
   background: var(--color-bg);
   line-height: 1.85;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;           /* overflow:clip 非対応の古いSafari向けフォールバック */
   overflow-x: clip;
+  max-width: 100%;
 }
+
+/* ビューポート側でも横方向のはみ出しを遮断（背景の巨大英字など）。body側に overflow を作らないので sticky ヘッダーは維持 */
+html { overflow-x: hidden; }
+main, section, article, footer { max-width: 100%; }
+h1, h2, h3, p, li, a { overflow-wrap: break-word; }
+.blog-article-inner { overflow-wrap: anywhere; }
 
 ::selection { background: var(--c-yellow); color: var(--color-primary); }
 
@@ -2089,6 +2097,29 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 768px) {
   .pc-only { display: none; }
   .sp-only { display: inline; }
+
+  /* スマホの文字サイズ適正化：1rem = 15px（本文14〜15px、リード文15〜16px）。見出しも画面幅に余裕を持たせる */
+  html { font-size: 15px; }
+  .section-lead { font-size: 1rem; }
+  .section-title { font-size: 1.6rem; line-height: 1.45; }
+  .page-header h1 { font-size: 1.6rem; line-height: 1.5; }
+  .page-header-lead { font-size: 0.95rem; }
+  .blog-title { font-size: 1.45rem; line-height: 1.6; }
+  .blog-lead { font-size: 1rem; line-height: 1.9; padding-left: 18px; }
+  .blog-article h2 { font-size: 1.25rem; }
+  .blog-article h3 { font-size: 1.02rem; }
+  .blog-article > .blog-article-inner > p { font-size: 1rem; }
+  .footer-cta h2 { font-size: 1.55rem; }
+  .founding-quote { font-size: 1.05rem; }
+
+  /* ボタンは折り返し可能に（長い文言が画面右端を突き抜けない） */
+  .btn { white-space: normal; text-align: center; line-height: 1.5; padding-left: 24px; padding-right: 24px; }
+  .breadcrumb [aria-current] { max-width: 100%; white-space: normal; }
+
+  /* 比較表：スマホでは横スクロールさせず、列を折り返して画面幅に収める */
+  .compare-table { min-width: 0; font-size: 0.8rem; }
+  .compare-table th, .compare-table td { padding: 10px 9px; white-space: normal; word-break: break-word; }
+  .compare-table thead th, .compare-table tbody th { white-space: normal; }
 
   .section-lead { margin-bottom: 40px; }
 

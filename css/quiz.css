@@ -6,6 +6,7 @@
 
 .quiz-section {
   position: relative;
+  overflow: hidden;
   overflow: clip;
   isolation: isolate;
   --theme: var(--color-primary);
