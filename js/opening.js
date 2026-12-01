@@ -382,6 +382,8 @@
     var e = easeInOutCubic(clamp(p, 0, 1));
     overlay.style.transform = 'translate3d(0,' + (-e * 100) + '%,0)';
     overlay.style.boxShadow = p > 0 ? '0 30px 80px rgba(20,33,61,0.18)' : 'none';
+    /* tell the page the curtain is lifting, so hero entrance animations can start */
+    if (p > 0) root.classList.add('opening-reveal');
   }
 
   /* ---------- main loop ---------- */

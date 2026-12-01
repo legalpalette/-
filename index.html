@@ -13,17 +13,27 @@
 <meta property="og:site_name" content="リーガルパレット関西">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/opening.css">
 <script>
-if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('js-opening');
-  setTimeout(function () { document.documentElement.classList.remove('js-opening'); }, 7000);
-}
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('js-opening');
+    setTimeout(function () { root.classList.remove('js-opening'); }, 7000);
+  }
+  /* フェイルセーフ：スクリプトが動かなかった場合でも内容が隠れたままにならない */
+  setTimeout(function () {
+    if (!root.hasAttribute('data-main-ready')) root.classList.remove('js');
+  }, 6000);
+})();
 </script>
 </head>
-<body>
+<body class="home">
 
 <div id="opening" aria-label="オープニングアニメーション">
   <div id="opening-paper"></div>
@@ -68,69 +78,97 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
 
   <!-- ================= HERO ================= -->
   <section id="top" class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
     <div class="hero-inner">
-      <p class="eyebrow">関西エリア法律事務所訪問インカレサークル</p>
-      <h1>描こう、<br class="sp-only">自分だけの法曹キャリアを。<br><span class="hero-en">Your color, Your future.</span></h1>
-      <p class="hero-tagline">白黒だった未来に、キャリアという色を。</p>
-      <p class="hero-lead">
-        「法律事務所」と一言で言っても、働き方や事務所のカラーはさまざま。
-        リーガルパレット関西は、実際にさまざまな法律事務所を訪問し、
-        学生一人ひとりが自分らしいキャリアの選択肢を見つけるインカレコミュニティです。
-      </p>
-      <div class="hero-actions">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGXeQT3M-qWWp-S2h0qQl3ixPaBuw-5kVToNMxSXMjSuUsxQ/viewform?usp=header" class="btn btn-primary" target="_blank" rel="noopener">入会エントリーはこちら</a>
-        <a href="#concept" class="btn btn-outline">活動について知る</a>
+      <p class="hero-eyebrow ha" style="--d:150">関西エリア法律事務所訪問インカレサークル</p>
+
+      <h1 class="hero-title">
+        <span class="hero-en" lang="en">
+          <span class="line"><span class="ha" style="--d:250">Your <span class="paint-text">color,</span></span></span>
+          <span class="line"><span class="ha" style="--d:420">Your future.</span></span>
+        </span>
+        <span class="hero-jp ha" style="--d:680">描こう、<br class="sp-only"><span class="mark">自分だけの法曹キャリア</span>を。</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <div class="hero-copy ha" style="--d:880">
+          <p class="hero-tagline">白黒だった未来に、キャリアという色を。</p>
+          <p class="hero-lead">
+            「法律事務所」と一言で言っても、働き方や事務所のカラーはさまざま。
+            リーガルパレット関西は、実際にさまざまな法律事務所を訪問し、
+            学生一人ひとりが自分らしいキャリアの選択肢を見つけるインカレコミュニティです。
+          </p>
+        </div>
+        <div class="hero-actions ha" style="--d:1040">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGXeQT3M-qWWp-S2h0qQl3ixPaBuw-5kVToNMxSXMjSuUsxQ/viewform?usp=header" class="btn btn-primary" target="_blank" rel="noopener">入会エントリーはこちら</a>
+          <a href="#concept" class="btn btn-outline">活動について知る</a>
+        </div>
       </div>
     </div>
-    <div class="hero-media">
-      <div class="hero-blob" aria-hidden="true"></div>
-      <img
-        class="hero-img hero-logo-img"
-        src="images/logo-full.png"
-        alt="リーガル・パレット関西 ロゴ"
-        loading="eager">
-    </div>
+
+    <div class="hero-scroll ha" style="--d:1300" aria-hidden="true">SCROLL<i></i></div>
+    <div class="hero-side" aria-hidden="true">LEGAL PALETTE KANSAI</div>
   </section>
+
+  <!-- ================= MARQUEE 1 ================= -->
+  <div class="marquee" role="img" aria-label="LEGAL PALETTE KANSAI — STEP INTO REAL LEGAL PRACTICE — YOUR COLOR, YOUR FUTURE —">
+    <div class="marquee-track" aria-hidden="true">
+      <div class="mq-group">
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+      </div>
+      <div class="mq-group">
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= CONCEPT / MVV ================= -->
   <section id="concept" class="section concept">
+    <span class="bg-word" aria-hidden="true" data-parallax>CONCEPT</span>
     <div class="section-inner">
-      <p class="section-eyebrow">CONCEPT</p>
-      <h2 class="section-title">リーガル・パレットとは？</h2>
-      <p class="section-lead">
-        「法律事務所」と一言で言っても、企業法務、刑事、街弁、国際など、
-        先生方の働き方や事務所のカラー（個性）は千差万別。<br class="pc-only">
-        私たちは、まだ自分の色を知らない学生が、色とりどりの事務所を実際に訪ね、
-        自分だけのパレットを描いていく場所です。<br class="pc-only">
-        見て、知って、選べる法曹キャリアへ。
-      </p>
+      <div class="section-head">
+        <div data-reveal>
+          <p class="section-eyebrow">CONCEPT</p>
+          <h2 class="section-title">リーガル・パレットとは？</h2>
+        </div>
+        <p class="section-lead lead-scroll" data-lead>
+          「法律事務所」と一言で言っても、企業法務、刑事、街弁、国際など、
+          先生方の働き方や事務所のカラー（個性）は千差万別。<br class="pc-only">
+          私たちは、まだ自分の色を知らない学生が、色とりどりの事務所を実際に訪ね、
+          自分だけのパレットを描いていく場所です。<br class="pc-only">
+          見て、知って、選べる法曹キャリアへ。
+        </p>
+      </div>
 
       <div class="mv-grid">
-        <div class="mvv-card" style="--accent:#96593A">
+        <div class="mvv-card" style="--accent:#C85A32" data-reveal data-tilt>
           <span class="mvv-tag">MISSION</span>
           <h3>机の上から、実務の前へ。自分のキャリアを、自分のものに。</h3>
           <p>ただ勉強するだけの場所から実務のリアルに飛び込み、誰かに決められたルートではなく「自分自身の意志でキャリアを掴み取る」ことを掲げる。</p>
         </div>
-        <div class="mvv-card" style="--accent:#7C8B6F">
+        <div class="mvv-card" style="--accent:#2A9D8F" data-reveal data-tilt>
           <span class="mvv-tag">VISION</span>
           <h3>誰もが、理想の法曹像をその胸に、確信を持って歩みを進められる世界</h3>
           <p>「訪問」という体験を通して自分自身を深く見つめ直し、誰もが自分だけの確固たる理想像に出会える未来。そのゴールが胸にあるから、一歩一歩に確信を持って進める。</p>
         </div>
       </div>
 
-      <p class="values-heading">VALUES</p>
+      <p class="values-heading" data-reveal>VALUES</p>
       <div class="values-grid">
-        <div class="value-card" style="--accent:#A9C9D6">
+        <div class="value-card" style="--accent:#00B4D8" data-reveal>
           <h3>成長を、楽しむ</h3>
           <p class="value-en">Growth Mindset</p>
           <p>司法試験や就活を「課題」ではなく、実務に触れる全機会を成長のチャンスとして楽しむ。</p>
         </div>
-        <div class="value-card" style="--accent:#E8CE7B">
+        <div class="value-card" style="--accent:#FFB703" data-reveal>
           <h3>壁を、超える</h3>
           <p class="value-en">Cross Border</p>
           <p>大学の垣根、既修・未修の壁、「学生だから」という限界をフラットに越え、関西全体で高め合う。</p>
         </div>
-        <div class="value-card" style="--accent:#F2B3AE">
+        <div class="value-card" style="--accent:#E63973" data-reveal>
           <h3>自分ゴト化する</h3>
           <p class="value-en">Ownership</p>
           <p>サークルもキャリア選択も他人任せにしない。当事者意識を持ち、自分の人生をドライブする。</p>
@@ -139,34 +177,114 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
     </div>
   </section>
 
-  <!-- ================= FOR FIRMS ================= -->
-  <section id="for-firms" class="section for-firms">
+  <!-- ================= RECENT VISITS ================= -->
+  <section id="visits" class="section visits">
+    <span class="bg-word" aria-hidden="true" data-parallax>VISITS</span>
     <div class="section-inner">
-      <p class="section-eyebrow">FOR LAW FIRMS</p>
-      <h2 class="section-title">未来の法曹の「色」を見つける場所。</h2>
-      <p class="section-lead">
-        就活の早期化が進み、法曹界の採用競争も激化する一方で、事務所の「真の魅力」が学生に伝わりきらず、
-        入所後に「イメージと違った」というミスマッチが生まれることも。<br class="pc-only">
-        リーガルパレット関西は、「対話」を通じてこの課題を解決します。
-      </p>
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="section-eyebrow">RECENT VISITS</p>
+          <h2 class="section-title">最新の事務所訪問レポート</h2>
+        </div>
+        <p class="section-lead">関西エリアの法律事務所を実際に訪問し、学生が肌で感じたリアルな法実務の一端をレポートとしてお届けします。あわせて、サマークラークや就職活動に役立つブログ記事もご覧いただけます。</p>
+      </div>
+
+      <div class="rv-grid">
+        <a href="visits/tsl-osaka-report.html" class="rv-card" data-reveal data-tilt>
+          <div class="rv-media">
+            <img src="images/visits/tsl-osaka-visit.jpg" alt="東京スタートアップ法律事務所 大阪支店の看板前で撮影した訪問メンバーの集合写真" loading="lazy">
+            <span class="rv-badge">VISIT REPORT</span>
+          </div>
+          <div class="rv-body">
+            <div class="rv-meta"><span>2026年10月14日訪問</span></div>
+            <p class="rv-firm">東京スタートアップ法律事務所（TSL）大阪支店</p>
+            <h3 class="rv-title">説明会では聞けないリアルな本音と白熱のQ&amp;A</h3>
+            <p class="rv-excerpt">リーガルパレット関西初の事務所訪問。弁護士の先生方との約75分のQ&amp;Aで、入所後のギャップや敗訴時のコミュニケーションなど、実務のリアルに踏み込みました。</p>
+            <span class="rv-more">READ REPORT <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+
+        <a href="blog/summer-clerk-thank-you-email.html" class="rv-card" data-reveal data-tilt>
+          <div class="rv-media">
+            <img src="images/blog/summer-clerk-thank-you-email.png" alt="サマークラーク後にお礼メールを書くロースクール生のイラスト" loading="lazy">
+            <span class="rv-badge">BLOG</span>
+          </div>
+          <div class="rv-body">
+            <div class="rv-meta"><span>就活・キャリア</span><span>2026年8月8日</span></div>
+            <h3 class="rv-title">【法学部・ロースクール生向け】法律事務所のサマークラークでお礼メールは送るべき？書き方のマナーと状況別・例文集</h3>
+            <p class="rv-excerpt">サマークラーク後のお礼メールは送るべきか、送るべき理由から基本マナー、状況別にそのまま使える例文4選まで徹底解説します。</p>
+            <span class="rv-more">READ ARTICLE <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+
+        <a href="blog/summer-clerk-items-guide.html" class="rv-card" data-reveal data-tilt>
+          <div class="rv-media">
+            <img src="images/blog/summer-clerk-items-guide.png" alt="サマークラークの持ち物（ノートパソコン、六法全書、手帳、ペン）を並べたイラスト" loading="lazy">
+            <span class="rv-badge">BLOG</span>
+          </div>
+          <div class="rv-body">
+            <div class="rv-meta"><span>サマークラーク対策</span><span>2026年8月1日</span></div>
+            <h3 class="rv-title">【法学部・ロースクール生必見】サマークラークの持ち物完全ガイド！必須アイテムから知られざる神グッズまで</h3>
+            <p class="rv-excerpt">ノートパソコンや印鑑などの必須アイテムから、名刺・腕時計などの実用品、先輩が絶賛する神グッズまで、サマークラークの持ち物を完全ガイドします。</p>
+            <span class="rv-more">READ ARTICLE <i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="rv-links" data-reveal>
+        <a href="visits/index.html" class="text-link">訪問実績をすべて見る <span aria-hidden="true">→</span></a>
+        <a href="blog/index.html" class="text-link">ブログ記事一覧へ <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE 2 ================= -->
+  <div class="marquee marquee--light marquee--rev" role="img" aria-label="LEGAL PALETTE KANSAI — STEP INTO REAL LEGAL PRACTICE — YOUR COLOR, YOUR FUTURE —">
+    <div class="marquee-track" aria-hidden="true">
+      <div class="mq-group">
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+      </div>
+      <div class="mq-group">
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+        <span class="mq-item"><span>LEGAL PALETTE KANSAI</span><i>—</i><span class="mq-outline">STEP INTO REAL LEGAL PRACTICE</span><i>—</i><span class="mq-paint">YOUR COLOR, YOUR FUTURE</span><i>—</i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOR FIRMS ================= -->
+  <section id="for-firms" class="section section-dark for-firms">
+    <span class="bg-word" aria-hidden="true" data-parallax>FOR LAW FIRMS</span>
+    <div class="section-inner">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="section-eyebrow">FOR LAW FIRMS</p>
+          <h2 class="section-title">未来の法曹の「色」を見つける場所。</h2>
+        </div>
+        <p class="section-lead">
+          就活の早期化が進み、法曹界の採用競争も激化する一方で、事務所の「真の魅力」が学生に伝わりきらず、
+          入所後に「イメージと違った」というミスマッチが生まれることも。<br class="pc-only">
+          リーガルパレット関西は、「対話」を通じてこの課題を解決します。
+        </p>
+      </div>
 
       <div class="firm-grid">
-        <div class="firm-card">
-          <div class="firm-icon" style="--accent:#F2B3AE" aria-hidden="true">
+        <div class="firm-card" style="--accent:#E63973" data-reveal data-tilt>
+          <div class="firm-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.5 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8L12 2z" fill="currentColor"/></svg>
           </div>
           <h3>早期接点によるリード</h3>
           <p>事務所訪問というカジュアルな場で、早い時期から学生に貴所の存在と魅力を知ってもらえます。</p>
         </div>
-        <div class="firm-card">
-          <div class="firm-icon" style="--accent:#A9C9D6" aria-hidden="true">
+        <div class="firm-card" style="--accent:#00B4D8" data-reveal data-tilt>
+          <div class="firm-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg>
           </div>
           <h3>解像度を高める（ミスマッチ防止）</h3>
           <p>直接お話を聞くことで学生が貴所への深い理解を持ち、入所後の納得感（定着率）を高めることができます。</p>
         </div>
-        <div class="firm-card">
-          <div class="firm-icon" style="--accent:#BFD8B8" aria-hidden="true">
+        <div class="firm-card" style="--accent:#FFB703" data-reveal data-tilt>
+          <div class="firm-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="5" fill="currentColor"/></svg>
           </div>
           <h3>認知度向上・未来のパートナーとの出会い</h3>
@@ -174,7 +292,7 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
         </div>
       </div>
 
-      <div class="firm-cta">
+      <div class="firm-cta" data-reveal>
         <p class="firm-cta-note">次世代を担う法曹志望の学生たちに、貴事務所の「色」を直接伝えてみませんか。まずは、貴所の「知りたいこと」「学生に伝えたいこと」をぜひお聞かせください。</p>
         <a href="contact.html" class="btn btn-outline">訪問受け入れのご相談はこちら</a>
       </div>
@@ -183,33 +301,38 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
 
   <!-- ================= TYPE DIAGNOSIS ================= -->
   <section id="diagnosis" class="section diagnosis">
+    <span class="bg-word" aria-hidden="true" data-parallax>TYPE</span>
     <div class="section-inner">
-      <p class="section-eyebrow">TYPE DIAGNOSIS</p>
-      <h2 class="section-title">法曹タイプ診断</h2>
-      <p class="section-lead">
-        あなたはどのタイプ？ 15の質問に答えるだけで、あなたの思考の癖と相性のいい法曹キャリアが見えてきます。
-      </p>
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="section-eyebrow">TYPE DIAGNOSIS</p>
+          <h2 class="section-title">法曹タイプ診断</h2>
+        </div>
+        <p class="section-lead">
+          あなたはどのタイプ？ 15の質問に答えるだけで、あなたの思考の癖と相性のいい法曹キャリアが見えてきます。
+        </p>
+      </div>
 
       <div class="type-grid">
-        <div class="type-card" style="--accent:#E8CE7B">
+        <div class="type-card" style="--vivid:#FFB703; --on:#14213D; --shade:transparent" data-reveal data-tilt>
           <span class="type-badge">TYPE ⑤</span>
           <h3>世界を股にかける弁護士</h3>
           <p class="type-en">渉外・大規模案件志向</p>
           <p class="type-desc">英語を駆使し、大規模な企業買収や国際仲裁の最前線で活躍するハイパフォーマンス・挑戦型。</p>
         </div>
-        <div class="type-card" style="--accent:#A9C9D6">
+        <div class="type-card" style="--vivid:#2B59C3" data-reveal data-tilt>
           <span class="type-badge">TYPE ⑥</span>
           <h3>エリート企業法務</h3>
           <p class="type-en">大手事務所・企業法務志向</p>
           <p class="type-desc">高度な専門スキルで企業の法務戦略を根底から支える、ビジネス・戦略追求型。</p>
         </div>
-        <div class="type-card" style="--accent:#C9B8E0">
+        <div class="type-card" style="--vivid:#8338EC" data-reveal data-tilt>
           <span class="type-badge">TYPE ③</span>
           <h3>企業内法務の番人</h3>
           <p class="type-en">インハウス・組織内弁護士志向</p>
           <p class="type-desc">安定した経営視点で事業会社の内側からビジネスをリードする、バランス・専門追求型。</p>
         </div>
-        <div class="type-card" style="--accent:#F2B3AE">
+        <div class="type-card" style="--vivid:#E63973" data-reveal data-tilt>
           <span class="type-badge">TYPE ⑮</span>
           <h3>地域密着型法務</h3>
           <p class="type-en">一般民事・地域密着志向</p>
@@ -217,7 +340,7 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
         </div>
       </div>
 
-      <div class="diagnosis-cta">
+      <div class="diagnosis-cta" data-reveal>
         <a href="quiz.html" class="btn btn-primary">15の質問で本格診断する（約2分）</a>
       </div>
     </div>
@@ -226,50 +349,54 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
   <!-- ================= FAQ ================= -->
   <section id="faq" class="section faq">
     <div class="section-inner">
-      <p class="section-eyebrow">FAQ</p>
-      <h2 class="section-title">よくある質問</h2>
+      <div class="faq-layout">
+        <div class="faq-head" data-reveal>
+          <p class="section-eyebrow">FAQ</p>
+          <h2 class="section-title">よくある質問</h2>
+        </div>
 
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>活動頻度はどのくらいですか？</summary>
-          <p>月に2〜3回、法律事務所への訪問や座談会、サークル内の勉強会などを実施しています。</p>
-        </details>
-        <details class="faq-item">
-          <summary>ロースクール生でないと参加できませんか？</summary>
-          <p>基本的には、ロースクール生を対象としていますが、法曹に関心のある学部３・４年生様であれば、代表と面談後入会を許可する場合があります。</p>
-        </details>
-        <details class="faq-item">
-          <summary>参加できるロースクールは決まっていますか？</summary>
-          <p>関西エリアのインカレサークルのため、複数のロースクールから学生が参加しています。所属ロースクールは問いません。</p>
-        </details>
-        <details class="faq-item">
-          <summary>事務所訪問の際の服装に決まりはありますか？</summary>
-          <p>基本的にはリクルートスーツを推奨していますが、訪問先によって案内が異なる場合は事前にお伝えします。</p>
-        </details>
-        <details class="faq-item">
-          <summary>就職活動のためのイベントなのでしょうか？</summary>
-          <p>就職活動を目的とした団体ではありません。あくまで多様な法曹キャリアと出会い、視野を広げることを大切にしています。</p>
-        </details>
-        <details class="faq-item">
-          <summary>参加費用はかかりますか？</summary>
-          <p>基本的に参加費は無料です。一部サークル内で懇親会をする場合には、飲食代等を負担いただく場合がございます。詳細は<a href="contact.html">お問い合わせ</a>よりご確認ください。</p>
-        </details>
-        <details class="faq-item">
-          <summary>授業や試験（定期試験・司法試験）との両立はできますか？</summary>
-          <p>はい、十分に両立可能です。活動は原則として月2〜3回、平日夕方や休日など、学業の負担にならないスケジュールで調整しています。試験期間前などは活動を完全にオフにするなど、学業最優先で参加できる環境です。</p>
-        </details>
-        <details class="faq-item">
-          <summary>文系・理系や、法学部出身でない「未修者コース」でも参加できますか？</summary>
-          <p>もちろん大歓迎です！関西エリアの複数のロースクールから、法学部出身の既修者だけでなく、他学部出身の未修者の方も多数参加しています。バックグラウンドに関わらず、多様な視点を持ったメンバーが集まっています。</p>
-        </details>
-        <details class="faq-item">
-          <summary>法律事務所の訪問では、具体的にどのようなことをするのですか？</summary>
-          <p>事務所のパートナー弁護士や若手弁護士の方々へのインタビュー、執務室やフロアの見学、日々の業務内容やキャリアについての座談会などを中心に行っています。単なる見学ではなく、実際のリアルなお話を直接伺うことができる貴重な機会です。</p>
-        </details>
-        <details class="faq-item">
-          <summary>個人情報の取り扱いや、訪問時の守秘義務はどうなっていますか？</summary>
-          <p>法律事務所を訪問する性質上、業務で知り得た情報や、事務所内での機密事項について外部に漏らさないことなど、社会人としての最低限の守秘義務を徹底していただいています。初回参加時にガイドラインをご案内します。</p>
-        </details>
+        <div class="faq-list">
+          <details class="faq-item" data-reveal open>
+            <summary>活動頻度はどのくらいですか？</summary>
+            <p>月に2〜3回、法律事務所への訪問や座談会、サークル内の勉強会などを実施しています。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>ロースクール生でないと参加できませんか？</summary>
+            <p>基本的には、ロースクール生を対象としていますが、法曹に関心のある学部３・４年生様であれば、代表と面談後入会を許可する場合があります。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>参加できるロースクールは決まっていますか？</summary>
+            <p>関西エリアのインカレサークルのため、複数のロースクールから学生が参加しています。所属ロースクールは問いません。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>事務所訪問の際の服装に決まりはありますか？</summary>
+            <p>基本的にはリクルートスーツを推奨していますが、訪問先によって案内が異なる場合は事前にお伝えします。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>就職活動のためのイベントなのでしょうか？</summary>
+            <p>就職活動を目的とした団体ではありません。あくまで多様な法曹キャリアと出会い、視野を広げることを大切にしています。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>参加費用はかかりますか？</summary>
+            <p>基本的に参加費は無料です。一部サークル内で懇親会をする場合には、飲食代等を負担いただく場合がございます。詳細は<a href="contact.html">お問い合わせ</a>よりご確認ください。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>授業や試験（定期試験・司法試験）との両立はできますか？</summary>
+            <p>はい、十分に両立可能です。活動は原則として月2〜3回、平日夕方や休日など、学業の負担にならないスケジュールで調整しています。試験期間前などは活動を完全にオフにするなど、学業最優先で参加できる環境です。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>文系・理系や、法学部出身でない「未修者コース」でも参加できますか？</summary>
+            <p>もちろん大歓迎です！関西エリアの複数のロースクールから、法学部出身の既修者だけでなく、他学部出身の未修者の方も多数参加しています。バックグラウンドに関わらず、多様な視点を持ったメンバーが集まっています。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>法律事務所の訪問では、具体的にどのようなことをするのですか？</summary>
+            <p>事務所のパートナー弁護士や若手弁護士の方々へのインタビュー、執務室やフロアの見学、日々の業務内容やキャリアについての座談会などを中心に行っています。単なる見学ではなく、実際のリアルなお話を直接伺うことができる貴重な機会です。</p>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>個人情報の取り扱いや、訪問時の守秘義務はどうなっていますか？</summary>
+            <p>法律事務所を訪問する性質上、業務で知り得た情報や、事務所内での機密事項について外部に漏らさないことなど、社会人としての最低限の守秘義務を徹底していただいています。初回参加時にガイドラインをご案内します。</p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -280,26 +407,26 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
 <footer id="join" class="site-footer">
   <div class="footer-cta">
     <div class="footer-dots" aria-hidden="true">
-      <span style="--c:#F2B3AE"></span>
-      <span style="--c:#A9C9D6"></span>
-      <span style="--c:#E8CE7B"></span>
-      <span style="--c:#BFD8B8"></span>
-      <span style="--c:#C9B8E0"></span>
+      <span style="--c:#00B4D8"></span>
+      <span style="--c:#E63973"></span>
+      <span style="--c:#FFB703"></span>
+      <span style="--c:#2A9D8F"></span>
+      <span style="--c:#8338EC"></span>
     </div>
-    <p class="founding-label">Founding Members Wanted — 創設メンバー募集</p>
+    <p class="founding-label" data-reveal>Founding Members Wanted — 創設メンバー募集</p>
     <ul class="founding-list">
-      <li>チャレンジが好き</li>
-      <li>新しい団体を創ってみたい</li>
-      <li>学生時代に本気で打ち込める経験がほしい</li>
-      <li>法曹キャリアをもっと知りたい</li>
-      <li>ガクチカを作りたい</li>
-      <li>人とのつながりを広げたい</li>
+      <li data-reveal>チャレンジが好き</li>
+      <li data-reveal>新しい団体を創ってみたい</li>
+      <li data-reveal>学生時代に本気で打ち込める経験がほしい</li>
+      <li data-reveal>法曹キャリアをもっと知りたい</li>
+      <li data-reveal>ガクチカを作りたい</li>
+      <li data-reveal>人とのつながりを広げたい</li>
     </ul>
-    <p class="founding-quote">まだ真っ白なキャンバスに、最初の一色を描くのは、あなたです。</p>
+    <p class="founding-quote" data-reveal>まだ真っ白なキャンバスに、最初の一色を描くのは、あなたです。</p>
 
-    <h2>まずはお気軽にご連絡ください</h2>
-    <p>入会のご相談、法律事務所様からのお問い合わせ、どちらも大歓迎です。<br class="pc-only">あなたの色を、私たちと一緒に見つけていきましょう。</p>
-    <div class="footer-actions">
+    <h2 data-reveal>まずはお気軽にご連絡ください</h2>
+    <p data-reveal>入会のご相談、法律事務所様からのお問い合わせ、どちらも大歓迎です。<br class="pc-only">あなたの色を、私たちと一緒に見つけていきましょう。</p>
+    <div class="footer-actions" data-reveal>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGXeQT3M-qWWp-S2h0qQl3ixPaBuw-5kVToNMxSXMjSuUsxQ/viewform?usp=header" class="btn btn-primary" target="_blank" rel="noopener">入会エントリーはこちら</a>
       <a href="contact.html" class="btn btn-outline-light">お問い合わせ</a>
     </div>
@@ -329,6 +456,8 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
   </div>
 </footer>
 
+<script src="js/main.js" defer></script>
+<script src="js/home.js" defer></script>
 <script src="js/opening.js" defer></script>
 </body>
 </html>
