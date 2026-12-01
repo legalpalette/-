@@ -221,9 +221,13 @@
       cx0 = W / 2 - lw * 0.3; cx1 = W / 2 + lw * 0.3;
       cy0 = H / 2 - lh * 0.4; cy1 = H / 2 + lh * 0.4;
     }
-    var pad = clamp((cy1 - cy0) * 0.13, 24, 60);                    // 上下左右ぜんぶ同じ余白
-    patch.lenPx = (cx1 - cx0) + pad * 2;
-    patch.widPx = (cy1 - cy0) + pad * 2;
+    var cwid = cx1 - cx0;
+    var padY = clamp((cy1 - cy0) * 0.13, 24, 60);                   // 上下は同じ余白
+    /* 左右は上下より広めにとり、図柄を白い面の中央にゆったり収める（左右は必ず同じ余白） */
+    var padX = Math.max(cwid * 0.28, padY * 1.9);
+    padX = Math.min(padX, Math.max(padY, (W * 0.94 - cwid) / 2));   // 画面幅を超えない
+    patch.lenPx = cwid + padX * 2;
+    patch.widPx = (cy1 - cy0) + padY * 2;
     patch.cxPx = (cx0 + cx1) / 2;                                   // パレットの中心＝図柄の中心
     patch.cyPx = (cy0 + cy1) / 2;
   }
