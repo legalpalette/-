@@ -1583,6 +1583,20 @@ ul { list-style: none; margin: 0; padding: 0; }
   text-decoration-thickness: 1px;
 }
 .blog-article strong { color: var(--color-primary); }
+
+/* 注記（※）と、箇条書きの入れ子 */
+.blog-article .blog-article-inner > p.blog-note {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--color-text-light);
+  background: var(--color-tint);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  margin: 4px 0 1.8em;
+}
+.blog-list > li > ul { display: block; list-style: disc; margin: 8px 0 0; padding-left: 1.4em; }
+.blog-list > li > ul > li { margin: 4px 0; padding: 0; background: none; border: 0; }
 .blog-article nav.blog-toc a:not(.btn):not(.journey-card) { color: var(--color-text); text-decoration: none; }
 .blog-article nav.blog-toc a:not(.btn):not(.journey-card):hover { color: var(--color-accent-ink); }
 .blog-article .blog-back a:not(.btn):not(.journey-card) { text-decoration: none; color: var(--color-primary); }
@@ -2120,6 +2134,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   .compare-table { min-width: 0; font-size: 0.8rem; }
   .compare-table th, .compare-table td { padding: 10px 9px; white-space: normal; word-break: break-word; }
   .compare-table thead th, .compare-table tbody th { white-space: normal; }
+  /* 時間帯の列：数字の途中では折り返さない（「〜」の後ろでのみ折り返し可） */
+  .compare-table--time thead th:first-child, .compare-table--time tbody th { word-break: keep-all; overflow-wrap: normal; min-width: 4.8em; }
 
   .section-lead { margin-bottom: 40px; }
 
