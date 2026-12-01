@@ -1377,6 +1377,583 @@ ul { list-style: none; margin: 0; padding: 0; }
 .blog-back a:hover { text-decoration: underline; }
 
 /* =========================================================
+   Sub pages — 共通の仕上げ（パンくず・記事・回遊導線・一覧・お問い合わせ）
+   ========================================================= */
+
+/* ページヘッダー直下のセクションは詰める */
+.page-header + .section { padding-top: clamp(52px, 7vw, 96px); }
+
+/* ---------- Breadcrumb（ページヘッダー内） ---------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
+  margin: 0 0 26px;
+}
+.breadcrumb a {
+  color: var(--color-primary);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.breadcrumb a:hover { border-bottom-color: var(--color-accent); color: var(--color-accent); text-decoration: none; }
+.breadcrumb [aria-hidden] { opacity: 0.45; }
+.breadcrumb [aria-current] { color: var(--color-text-light); max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 記事ページのヘッダーは低く */
+.page-header--compact .page-header-inner { padding: clamp(34px, 5vw, 56px) 24px clamp(30px, 4vw, 44px); }
+.page-header--compact .breadcrumb { margin-bottom: 14px; }
+.page-header--compact .eyebrow { margin-bottom: 0; }
+
+/* ページヘッダーの入場 */
+.page-header-inner > * { animation: subRise 0.9s var(--ease-out) both; }
+.page-header-inner > *:nth-child(2) { animation-delay: 0.08s; }
+.page-header-inner > *:nth-child(3) { animation-delay: 0.16s; }
+.page-header-inner > *:nth-child(4) { animation-delay: 0.24s; }
+.page-header-inner > *:nth-child(5) { animation-delay: 0.32s; }
+@keyframes subRise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Article（雑誌のような読み心地） ---------- */
+.blog-article { background: var(--color-bg); padding-top: clamp(40px, 6vw, 84px); }
+.blog-article-inner { max-width: 740px; }
+.blog-article-inner > *:not(h2):not(h3) { line-height: 1.85; }
+
+.blog-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 7px 16px 7px 12px;
+  margin-bottom: 22px;
+}
+.blog-category::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-magenta); }
+
+.blog-title {
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  word-break: auto-phrase;
+  margin-bottom: 20px;
+}
+
+.blog-meta {
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.blog-hero-img {
+  border-radius: 26px;
+  box-shadow: 0 34px 60px -34px rgba(20, 33, 61, 0.5);
+  margin-bottom: 44px;
+}
+
+/* リード文：スタンドファースト */
+.blog-lead {
+  font-family: var(--font-heading);
+  font-size: clamp(1.02rem, 1.6vw, 1.14rem);
+  line-height: 2;
+  color: var(--color-text);
+  padding-left: 24px;
+  border-left: 4px solid;
+  border-image: linear-gradient(180deg, #00B4D8, #8338EC, #E63973, #FFB703) 1;
+  margin-bottom: 44px;
+}
+
+/* 目次 */
+.blog-toc {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: 34px 36px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-soft);
+}
+.blog-toc::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: var(--paint-gradient);
+}
+.blog-toc-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+.blog-toc ol { list-style: none; padding: 0; margin: 0; gap: 0; counter-reset: toc; }
+.blog-toc li { counter-increment: toc; border-bottom: 1px dashed var(--color-border); }
+.blog-toc li:last-child { border-bottom: 0; }
+.blog-toc a {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  transition: transform 0.45s var(--ease-out), color 0.3s ease;
+}
+.blog-toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  flex-shrink: 0;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+.blog-toc a:hover { transform: translateX(6px); color: var(--color-accent); }
+
+/* 見出し */
+.blog-article h2 {
+  position: relative;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  margin: clamp(56px, 8vw, 88px) 0 26px;
+  padding-top: 30px;
+  scroll-margin-top: calc(var(--header-h) + 18px);
+}
+.blog-article h2::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 64px; height: 4px;
+  border-radius: 4px;
+  background: var(--paint-gradient);
+}
+.blog-article h3 {
+  position: relative;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--color-primary);
+  margin: 44px 0 18px;
+  padding-left: 18px;
+}
+.blog-article h3::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.3em; bottom: 0.3em;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--color-accent);
+}
+
+.blog-article > .blog-article-inner > p {
+  font-size: 1.02rem;
+  color: var(--color-text);
+  margin-bottom: 1.6em;
+}
+.blog-article a:not(.btn):not(.journey-card) {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.blog-article strong { color: var(--color-primary); }
+.blog-article nav.blog-toc a:not(.btn):not(.journey-card) { color: var(--color-text); text-decoration: none; }
+.blog-article nav.blog-toc a:not(.btn):not(.journey-card):hover { color: var(--color-accent); }
+.blog-article .blog-back a:not(.btn):not(.journey-card) { text-decoration: none; color: var(--color-primary); }
+
+/* リスト */
+.blog-list { gap: 14px; }
+.blog-list > li {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 18px 24px;
+  color: var(--color-text);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+/* 訪問概要：色の帯が付いた定義リスト */
+.blog-list--overview { gap: 12px; }
+.blog-list--overview > li { border-left: 5px solid var(--lc, var(--c-turquoise)); padding: 18px 26px 18px 24px; }
+.blog-list--overview > li:nth-child(1) { --lc: var(--c-turquoise); }
+.blog-list--overview > li:nth-child(2) { --lc: var(--c-violet); }
+.blog-list--overview > li:nth-child(3) { --lc: var(--c-magenta); }
+.blog-list--overview strong {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+.blog-list--overview strong + br { display: none; }
+
+/* 番号付き（プログラム） */
+.blog-list-numbered > li { padding: 22px 26px 22px 78px; }
+.blog-list-numbered > li::before {
+  left: 22px;
+  top: 22px;
+  width: 38px;
+  height: 38px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  background: var(--color-primary);
+}
+.blog-list-numbered > li strong { font-family: var(--font-heading); font-size: 1.05rem; }
+
+/* Q&A：Q番号チップ */
+.blog-list--qa { counter-reset: qa; gap: 12px; }
+.blog-list--qa > li {
+  counter-increment: qa;
+  position: relative;
+  padding: 18px 24px 18px 78px;
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease;
+}
+.blog-list--qa > li::before {
+  content: "Q" counter(qa);
+  box-sizing: border-box;
+  position: absolute;
+  left: 18px;
+  top: 17px;
+  min-width: 44px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--qc, var(--c-royal));
+}
+.blog-list--qa > li:nth-child(6n+1) { --qc: var(--c-royal); }
+.blog-list--qa > li:nth-child(6n+2) { --qc: var(--c-violet); }
+.blog-list--qa > li:nth-child(6n+3) { --qc: var(--c-magenta); }
+.blog-list--qa > li:nth-child(6n+4) { --qc: var(--c-emerald); }
+.blog-list--qa > li:nth-child(6n+5) { --qc: var(--c-turquoise); color: var(--color-text); }
+.blog-list--qa > li:nth-child(6n+5)::before { color: var(--color-primary); }
+.blog-list--qa > li:nth-child(6n+6) { --qc: var(--c-yellow); }
+.blog-list--qa > li:nth-child(6n+6)::before { color: var(--color-primary); }
+.blog-list--qa > li:hover { transform: translateX(6px); box-shadow: var(--shadow-soft); }
+
+/* 運営メンバーの感想 */
+.voice-block {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 26px;
+  padding: 56px clamp(24px, 4.5vw, 48px) 26px;
+  margin: 4px 0 8px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.voice-block::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, #00B4D8, #8338EC, #E63973, #FFB703);
+}
+.voice-block::after {
+  content: "\201C";
+  position: absolute;
+  right: 26px;
+  top: -6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 7.5rem;
+  line-height: 1;
+  color: var(--c-yellow);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.voice-label {
+  position: absolute;
+  left: clamp(24px, 4.5vw, 48px);
+  top: 24px;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+}
+.voice-block p:not(.voice-label) {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 2.05;
+  color: var(--color-text);
+  margin-bottom: 1.4em;
+}
+
+/* 記事末のCTA（ネイビーに絵の具が滲む） */
+.blog-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-primary);
+  border-radius: 28px;
+  padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px);
+  margin: 64px 0 40px;
+}
+.blog-cta::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(32% 45% at 10% 15%, rgba(0, 180, 216, 0.34), transparent 70%),
+    radial-gradient(30% 45% at 92% 20%, rgba(230, 57, 115, 0.3), transparent 70%),
+    radial-gradient(34% 45% at 75% 100%, rgba(131, 56, 236, 0.34), transparent 70%),
+    radial-gradient(28% 40% at 20% 100%, rgba(255, 183, 3, 0.22), transparent 70%);
+  animation: footerDrift 22s ease-in-out infinite alternate;
+}
+.blog-cta p { color: rgba(255, 255, 255, 0.88) !important; font-family: var(--font-heading); font-size: 1.02rem; line-height: 2; }
+.blog-cta .btn-primary {
+  background: #FAF9F6;
+  color: var(--color-primary);
+  --fill-a: var(--c-turquoise);
+  --fill-b: var(--c-yellow);
+  --hover-color: var(--color-primary);
+}
+
+/* ---------- 回遊導線カード（記事末尾） ---------- */
+.journey { margin: 56px 0 24px; }
+.journey-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+  margin-bottom: 18px;
+}
+.journey-label::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
+
+.journey-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.journey-card {
+  --c: var(--c-turquoise);
+  --on: #fff;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 236px;
+  padding: 26px 24px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease, border-color 0.4s ease;
+}
+/* 色の絵の具がカードに広がる */
+.journey-card::before {
+  content: "";
+  position: absolute;
+  right: -44px;
+  top: -44px;
+  width: 120px;
+  height: 120px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--c);
+  transition: transform 1s var(--ease-out);
+}
+.journey-card:hover { transform: translateY(-6px); border-color: transparent; box-shadow: 0 34px 56px -28px color-mix(in srgb, var(--c) 80%, transparent); }
+.journey-card:hover::before { transform: scale(11); }
+
+.journey-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--color-primary);
+  transition: color 0.5s ease;
+}
+.journey-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--color-primary);
+  margin-top: 8px;
+  transition: color 0.5s ease 0.08s;
+}
+.journey-text { font-size: 0.86rem; line-height: 1.8; color: var(--color-text-light); transition: color 0.5s ease 0.08s; }
+.journey-arrow {
+  position: relative;
+  margin-top: auto;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 33, 61, 0.25);
+  color: var(--color-primary);
+  transition: transform 0.6s var(--ease-out), border-color 0.4s ease, color 0.4s ease;
+}
+.journey-arrow::before { content: ""; position: absolute; left: 12px; top: 50%; width: 15px; height: 1.5px; background: currentColor; transform: translateY(-50%); }
+.journey-arrow::after { content: ""; position: absolute; left: 21px; top: 50%; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: translateY(-50%) rotate(45deg); }
+.journey-card:hover .journey-num,
+.journey-card:hover .journey-title,
+.journey-card:hover .journey-text { color: var(--on); }
+.journey-card:hover .journey-arrow { color: var(--on); border-color: var(--on); transform: translateX(6px); }
+
+/* 関連記事 */
+.blog-related { border-top: 0; padding-top: 12px; }
+.blog-related-title { font-family: var(--font-heading); font-size: 1.05rem; }
+.blog-related a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  line-height: 1.7;
+  text-decoration: none !important;
+  color: var(--color-text) !important;
+  transition: transform 0.45s var(--ease-out), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+.blog-related a::after { content: "→"; flex-shrink: 0; color: var(--color-accent); transition: transform 0.45s var(--ease-out); }
+.blog-related a:hover { background: var(--color-surface); border-color: var(--color-primary); transform: translateX(4px); box-shadow: var(--shadow-soft); }
+.blog-related a:hover::after { transform: translateX(6px); }
+.blog-back a { display: inline-block; padding: 10px 4px; }
+
+/* ---------- 一覧カード（ブログ・訪問実績） ---------- */
+.blog-grid { gap: clamp(20px, 2.6vw, 36px); }
+.blog-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--color-border);
+  animation: subRise 0.9s var(--ease-out) both;
+}
+.blog-card:nth-child(2) { animation-delay: 0.08s; }
+.blog-card:nth-child(3) { animation-delay: 0.16s; }
+.blog-card:nth-child(4) { animation-delay: 0.24s; }
+.blog-card:nth-child(n+5) { animation-delay: 0.3s; }
+.blog-card-img { transition: transform 1.2s var(--ease-out); }
+.blog-card:hover .blog-card-img { transform: scale(1.07); }
+.blog-card::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5px;
+  background: var(--paint-gradient);
+  transform: translateY(100%) scaleX(0.25);
+  transform-origin: left;
+  opacity: 0;
+  transition: transform 0.9s var(--ease-out), opacity 0.5s ease;
+}
+.blog-card:hover::after { transform: none; opacity: 1; }
+.blog-card-category { font-family: var(--font-label); letter-spacing: 0.06em; }
+.blog-card-title { font-size: 1.08rem; line-height: 1.7; }
+
+/* ---------- お問い合わせ ---------- */
+.contact-routes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 36px; }
+.route-card {
+  --c: var(--c-turquoise);
+  --on: var(--color-primary);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 26px 26px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease, border-color 0.4s ease;
+}
+.route-card::before {
+  content: "";
+  position: absolute;
+  right: -46px; top: -46px;
+  width: 124px; height: 124px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--c);
+  transition: transform 1s var(--ease-out);
+}
+.route-card:hover { transform: translateY(-5px); border-color: transparent; box-shadow: 0 34px 56px -28px color-mix(in srgb, var(--c) 80%, transparent); }
+.route-card:hover::before { transform: scale(10); }
+.route-label { font-family: var(--font-label); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.28em; color: var(--color-accent); transition: color 0.5s ease; }
+.route-title { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; color: var(--color-primary); transition: color 0.5s ease 0.08s; }
+.route-text { font-size: 0.88rem; line-height: 1.8; color: var(--color-text-light); max-width: 34ch; transition: color 0.5s ease 0.08s; }
+.route-arrow { position: relative; margin-top: 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(20, 33, 61, 0.25); color: var(--color-primary); transition: transform 0.6s var(--ease-out), color 0.4s ease, border-color 0.4s ease; }
+.route-arrow::before { content: ""; position: absolute; left: 12px; top: 50%; width: 15px; height: 1.5px; background: currentColor; transform: translateY(-50%); }
+.route-arrow::after { content: ""; position: absolute; left: 21px; top: 50%; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: translateY(-50%) rotate(45deg); }
+.route-card:hover .route-label, .route-card:hover .route-title, .route-card:hover .route-text { color: var(--on); }
+.route-card:hover .route-arrow { color: var(--on); border-color: var(--on); transform: translateX(6px); }
+
+.contact-form-wrap { scroll-margin-top: calc(var(--header-h) + 20px); border: 1px solid var(--color-border); background: var(--color-surface); }
+.contact-terms .legal-article { border-radius: 22px; padding: clamp(26px, 4vw, 40px); }
+
+/* ---------- Legal（プライバシー）の仕上げ ---------- */
+.legal-article { position: relative; transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease; }
+.legal-article::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 22px; bottom: 22px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--c-turquoise);
+  transition: background 0.4s ease;
+}
+.legal-article:nth-child(3n+2)::before { background: var(--c-magenta); }
+.legal-article:nth-child(3n+3)::before { background: var(--c-yellow); }
+.legal-article:hover { box-shadow: var(--shadow-soft); }
+.legal-article h3 { font-size: 1.1rem; }
+.legal-article p, .legal-list > li { color: var(--color-text-light); line-height: 1.95; }
+.legal-article a, .legal-list a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .journey-grid { grid-template-columns: 1fr; }
+  .journey-card { min-height: 0; }
+  .contact-routes { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .blog-toc { padding: 26px 22px 20px; }
+  .blog-list-numbered > li { padding: 20px 20px 20px 64px; }
+  .blog-list-numbered > li::before { left: 16px; top: 20px; width: 34px; height: 34px; }
+  .blog-list--qa > li { padding: 16px 18px 16px 18px; padding-top: 56px; }
+  .blog-list--qa > li::before { left: 16px; top: 16px; }
+  .voice-block { padding-top: 60px; }
+  .voice-block::after { font-size: 5.5rem; right: 16px; }
+}
+
+/* =========================================================
    Responsive — nav collapse（スムーズに開閉するハンバーガー）
    ========================================================= */
 @media (max-width: 1080px) {

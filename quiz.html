@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/quiz.css">
 </head>
 <body>
 
@@ -54,6 +55,9 @@
   <!-- ================= PAGE HEADER ================= -->
   <section class="page-header">
     <div class="page-header-inner">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">ホーム</a><span aria-hidden="true"> / </span><span aria-current="page">法曹タイプ診断</span>
+      </nav>
       <p class="eyebrow">TYPE DIAGNOSIS</p>
       <h1>法曹キャリア適性診断</h1>
       <p class="page-header-lead">15の質問から、あなたの思考の癖と最適なキャリアの現実を導き出します。</p>
@@ -66,10 +70,16 @@
 
       <!-- スタート画面 -->
       <div id="start-screen" class="quiz-card">
+        <div class="quiz-start-blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <h2>あなたの「法曹タイプ」を発見しよう</h2>
         <p class="quiz-start-lead">
           直感に従って、7段階のスケールから最も当てはまるものを選んでください。<br>所要時間：約2分
         </p>
+        <ul class="quiz-chips" aria-label="診断の概要">
+          <li><b>15</b> QUESTIONS</li>
+          <li><b>7</b> 段階で回答</li>
+          <li><b>約2</b> 分</li>
+        </ul>
         <button class="btn btn-primary" onclick="startQuiz()">診断を始める</button>
       </div>
 
@@ -79,7 +89,7 @@
           <div class="quiz-progress-bar" id="progress-bar"></div>
         </div>
         <div class="quiz-qnum" id="question-number">Question 1 / 15</div>
-        <div class="quiz-qtext" id="question-text">質問文がここに入ります</div>
+        <div class="quiz-qtext" id="question-text" aria-live="polite">質問文がここに入ります</div>
 
         <div class="quiz-scale">
           <div class="quiz-scale-labels">
@@ -109,6 +119,10 @@
         <div class="quiz-cta">
           <p>このタイプの先輩・法律事務所のリアルな話を聞いてみませんか？</p>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGXeQT3M-qWWp-S2h0qQl3ixPaBuw-5kVToNMxSXMjSuUsxQ/viewform?usp=header" class="btn btn-primary" target="_blank" rel="noopener">先輩に話を聞きに行く（入会・問い合わせ）</a>
+        </div>
+        <div class="quiz-again">
+          <button type="button" class="text-btn" onclick="location.reload()">もう一度診断する</button>
+          <a href="index.html#diagnosis" class="text-btn">トップへ戻る</a>
         </div>
       </div>
 
@@ -142,6 +156,7 @@
 </footer>
 
 <script src="js/quiz.js"></script>
+<script src="js/quiz-fx.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -54,6 +54,9 @@
   <!-- ================= PAGE HEADER ================= -->
   <section class="page-header">
     <div class="page-header-inner">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="index.html">ホーム</a><span aria-hidden="true"> / </span><span aria-current="page">お問い合わせ</span>
+      </nav>
       <p class="eyebrow">CONTACT</p>
       <h1>お問い合わせ</h1>
       <p class="page-header-lead">学生の入会に関するご質問、法律事務所様からのご相談など、下記フォームよりお気軽にお問い合わせください。必須項目をご入力の上、送信してください。</p>
@@ -64,7 +67,22 @@
   <section class="section contact-section">
     <div class="section-inner contact-inner">
 
-      <div class="contact-form-wrap">
+      <div class="contact-routes">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfGXeQT3M-qWWp-S2h0qQl3ixPaBuw-5kVToNMxSXMjSuUsxQ/viewform?usp=header" class="route-card" style="--c:#E63973; --on:#FFFFFF" target="_blank" rel="noopener">
+          <span class="route-label">ENTRY</span>
+          <span class="route-title">入会エントリーはこちら</span>
+          <span class="route-text">入会をご希望の方は、入会エントリーフォームからお進みください。</span>
+          <span class="route-arrow" aria-hidden="true"></span>
+        </a>
+        <a href="#contact-form" class="route-card" style="--c:#00B4D8; --on:#14213D">
+          <span class="route-label">CONTACT</span>
+          <span class="route-title">お問い合わせはこちら</span>
+          <span class="route-text">入会のご相談、法律事務所様からのお問い合わせは、下記のフォームへ。</span>
+          <span class="route-arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div class="contact-form-wrap" id="contact-form">
         <iframe
           src="https://docs.google.com/forms/d/e/1FAIpQLSf5nifuJkCug5p7uNmH-EfBmNj24lZGdkMiHKMHqNQwi9Culg/viewform?embedded=true"
           width="100%"
