@@ -5,6 +5,8 @@
    3. カードの3Dチルト＋スポットライト
    4. タイプ診断カード：タッチ端末では画面中央のカードが点灯
    5. CONCEPT リード文：スクロールに合わせて一文字ずつ色づく
+   6. 「最新の事務所訪問レポート」：visits/index.html から訪問日の新しい順に
+      上位2件を自動で反映（新しい訪問実績は visits/index.html に追加するだけ）
    ========================================================= */
 (function () {
   'use strict';
@@ -367,12 +369,92 @@
     };
   }
 
+  /* =======================================================
+     6. Recent visits: auto-fill the two newest visit reports
+     -------------------------------------------------------
+     index.html には「最新2件」をフォールバックとしてHTMLに残してあり、
+     visits/index.html の .visit-card から訪問日（例：2026年10月21日訪問）を
+     読み取って新しい順に並べ、上位2件で [data-visit-slot] のカードを更新する。
+     取得・解析に失敗した場合はHTMLの初期表示のまま（何も壊れない）。
+     ======================================================= */
+  function initVisits() {
+    var slots = document.querySelectorAll('[data-visit-slot]');
+    if (!slots.length || !window.fetch || !window.DOMParser) return;
+
+    var pageUrl = new URL(document.baseURI);                       // <base> があればそれも尊重
+    var indexUrl = new URL('visits/index.html', pageUrl);
+
+    function rel(u) {                       // トップページ基準の相対パスへ（visits/xxx.html）
+      var x = new URL(u, indexUrl);
+      if (x.origin !== pageUrl.origin) return x.href;
+      var base = new URL('.', pageUrl).pathname;
+      var path = x.pathname.indexOf(base) === 0 ? x.pathname.slice(base.length) : x.pathname;
+      return path + x.search + x.hash;
+    }
+    function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+
+    fetch(indexUrl.href, { credentials: 'same-origin' })
+      .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.text(); })
+      .then(function (src) {
+        var doc = new DOMParser().parseFromString(src, 'text/html');
+        var items = [];
+        Array.prototype.forEach.call(doc.querySelectorAll('.visit-card'), function (a, order) {
+          var m = txt(a.querySelector('.blog-card-category')).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+          var img = a.querySelector('img');
+          if (!m || !a.getAttribute('href')) return;
+          items.push({
+            time: new Date(+m[1], +m[2] - 1, +m[3]).getTime(),
+            order: order,
+            date: txt(a.querySelector('.blog-card-category')),
+            firm: txt(a.querySelector('.visit-firm-name')),
+            title: txt(a.querySelector('.blog-card-title')),
+            excerpt: txt(a.querySelector('.blog-card-excerpt')),
+            tags: Array.prototype.map.call(a.querySelectorAll('.visit-tag'), txt),
+            href: rel(a.getAttribute('href')),
+            img: img ? rel(img.getAttribute('src')) : '',
+            alt: img ? (img.getAttribute('alt') || '') : ''
+          });
+        });
+        if (!items.length) return;
+        /* 訪問日の新しい順（同日なら一覧に載っている順） */
+        items.sort(function (a, b) { return (b.time - a.time) || (a.order - b.order); });
+
+        Array.prototype.forEach.call(slots, function (slot, i) {
+          var it = items[i];
+          if (!it) return;
+          slot.setAttribute('href', it.href);
+          var img = slot.querySelector('.rv-media img');
+          if (img && it.img) {
+            if (img.getAttribute('src') !== it.img) img.setAttribute('src', it.img);
+            img.setAttribute('alt', it.alt);
+          }
+          var set = function (sel, v) { var el = slot.querySelector(sel); if (el) el.textContent = v; };
+          set('.rv-meta span', it.date);
+          set('.rv-firm', it.firm);
+          set('.rv-title', it.title);
+          set('.rv-excerpt', it.excerpt);
+          var box = slot.querySelector('.rv-tags');
+          if (box) {
+            while (box.firstChild) box.removeChild(box.firstChild);
+            it.tags.forEach(function (tg) {
+              var s = document.createElement('span');
+              s.className = 'visit-tag';
+              s.textContent = tg;
+              box.appendChild(s);
+            });
+          }
+        });
+      })
+      .catch(function () { /* フォールバック（HTMLの初期カード）のまま */ });
+  }
+
   /* ---------- boot ---------- */
   try { initHero(); } catch (e) { /* 演出が失敗しても本文には影響させない */ }
   var setLeadHook = null;
   try { setLeadHook = initScroll(); } catch (e) { /* noop */ }
   try { initTilt(); } catch (e) { /* noop */ }
   try { initLit(); } catch (e) { /* noop */ }
+  try { initVisits(); } catch (e) { /* noop */ }
   try {
     var hook = initLead();
     if (hook && setLeadHook) setLeadHook(hook);

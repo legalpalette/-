@@ -497,10 +497,8 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(18px, 2.4vw, 34px);
-  align-items: start;
+  align-items: stretch;
 }
-.rv-card:nth-child(2) { margin-top: clamp(0px, 4vw, 56px); }
-.rv-card:nth-child(3) { margin-top: clamp(0px, 8vw, 112px); }
 
 .rv-card {
   position: relative;
@@ -514,7 +512,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   isolation: isolate;
 }
 
-.rv-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-tint); }
+.rv-media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--color-tint); }   /* 写真もアイキャッチも同じ比率にそろえる */
 .rv-media img {
   width: 100%;
   height: 100%;
@@ -534,7 +532,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
 
 .rv-badge {
   position: absolute;
-  left: 16px;
+  right: 16px;     /* 左上はアイキャッチの英語ラベルがあるため右上に配置 */
   top: 16px;
   z-index: 1;
   font-family: var(--font-label);
@@ -589,8 +587,12 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   overflow: hidden;
 }
 
+.rv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.rv-tags:empty { display: none; }
+
 .rv-more {
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 10px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1005,7 +1007,6 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   .section-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
   .mv-grid, .values-grid, .firm-grid { grid-template-columns: 1fr; }
   .rv-grid { grid-template-columns: 1fr; gap: 22px; }
-  .rv-card:nth-child(2), .rv-card:nth-child(3) { margin-top: 0; }
   .faq-layout { grid-template-columns: 1fr; gap: 36px; }
   .faq-head { position: static; }
 }
