@@ -517,6 +517,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 24%;      /* 写真は上寄せで切り出し（看板・顔が欠けにくい） */
   transition: transform 1.3s var(--ease-out), filter 0.8s ease;
 }
 .rv-media::after {
