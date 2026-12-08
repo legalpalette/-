@@ -1,0 +1,270 @@
+/* =========================================================
+   ガントチャート型 就活スケジュールカレンダー（ブログ記事用）
+   - 月ごとの縦ストライプ / 期間バー / 試験バッジ / 左端固定ラベル
+   - PCは一望、タブレット・スマホは横スクロール（ラベル列は sticky）
+   ========================================================= */
+
+.gantt {
+  --lw: 108px;            /* 左ラベル列の幅 */
+  --mw: 56px;             /* 1か月あたりの最小幅 */
+  --g-navy: #14213D;
+  --g-gold: #FFB703;
+  --g-teal: #1E7F73;
+  --g-peak: #B84F28;
+  --g-line: #E4E8EF;
+  --g-stripe: #F8FAFC;
+  width: min(1180px, calc(100vw - 32px));
+  max-width: none;
+  margin: 26px 0 8px;
+  margin-left: calc(50% - min(590px, 50vw - 16px));
+  line-height: 1.5;
+}
+
+.gantt-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin: 0 0 12px !important;
+  line-height: 1.6 !important;
+}
+
+/* 凡例 */
+.g-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 0.74rem;
+  color: var(--color-text-light);
+}
+.g-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.g-legend i {
+  width: 22px; height: 12px; border-radius: 6px; display: inline-block; flex: none;
+}
+
+/* スクロール案内 */
+.g-hint {
+  display: none;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin: 0 2px 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  letter-spacing: 0.02em;
+}
+.gantt.is-scrollable .g-hint { display: flex; }
+
+.g-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--g-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(20, 33, 61, 0.05);
+}
+.g-scroll:focus-visible { outline: 3px solid rgba(200, 90, 50, 0.55); outline-offset: 2px; }
+
+.g-board {
+  display: grid;
+  grid-template-columns: var(--lw) repeat(var(--n), minmax(var(--mw), 1fr));
+  min-width: calc(var(--lw) + var(--n) * var(--mw));
+  position: relative;
+  font-size: 0.7rem;
+}
+
+/* ---------- ヘッダー ---------- */
+.g-corner {
+  grid-column: 1; grid-row: 1 / 4;
+  position: sticky; left: 0; z-index: 8;
+  background: #fff;
+  border-right: 1px solid var(--g-line);
+  border-bottom: 1px solid var(--g-line);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0 6px 8px;
+  font-family: var(--font-label);
+  font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em;
+  color: #8A93A3;
+}
+.g-year {
+  grid-row: 1;
+  display: flex; align-items: center; justify-content: flex-start;
+  font-family: var(--font-label);
+  font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em;
+  color: #fff; background: var(--g-navy);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 5px 0;
+  overflow: hidden;
+}
+.g-year.is-alt { background: #2A3A60; }
+.g-year > span { position: sticky; left: calc(var(--lw) + 12px); }
+.g-month {
+  grid-row: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.74rem;
+  color: var(--g-navy);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--g-line);
+  background: var(--g-stripe);
+}
+.g-month.is-odd { background: #fff; }
+.g-month.is-hl-exam, .g-stripe.is-hl-exam { background: #E3EEFF; }
+.g-month.is-hl-result, .g-stripe.is-hl-result { background: #FFF3CC; }
+.g-month.is-hl-exam { color: #1F3F8F; }
+.g-month.is-hl-result { color: #7A5300; }
+
+/* 月ごとの縦ストライプ */
+.g-stripe {
+  grid-row: 3 / var(--end);
+  background: var(--g-stripe);
+  z-index: 0;
+}
+.g-stripe.is-odd { background: #fff; }
+.g-stripe.is-hl-exam { background: #E3EEFF; }
+.g-stripe.is-hl-result { background: #FFF3CC; }
+
+/* 試験バッジ行 */
+.g-badge {
+  grid-row: 3;
+  z-index: 2;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  margin: 5px 2px;
+  padding: 4px 2px;
+  border-radius: 9px;
+  font-size: 0.62rem; font-weight: 700; line-height: 1.3;
+  color: #fff;
+  background: var(--g-navy);
+  overflow-wrap: anywhere;
+}
+.g-badge.k-result { background: var(--g-gold); color: var(--g-navy); }
+.g-badge.k-yobi { background: var(--c-violet); }
+.g-badge.k-shuu { background: var(--g-teal); }
+
+/* レーン */
+.g-lane {
+  grid-column: 1 / -1;
+  z-index: 1;
+  border-top: 1px solid var(--g-line);
+  pointer-events: none;
+}
+.g-label {
+  grid-column: 1;
+  position: sticky; left: 0; z-index: 7;
+  background: #fff;
+  border-right: 1px solid var(--g-line);
+  padding: 5px 5px 5px 6px;
+  box-shadow: 4px 0 8px -6px rgba(20, 33, 61, 0.25);
+}
+.g-pill {
+  height: 100%;
+  min-height: 40px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 6px 4px;
+  border-radius: 12px;
+  background: var(--lc);
+  color: var(--lt, #fff);
+  font-weight: 700; font-size: 0.7rem; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* 期間バー */
+.g-bar {
+  z-index: 3;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  margin: 4px 2px;
+  padding: 6px 8px;
+  min-height: 34px;
+  border-radius: 15px;
+  font-size: 0.68rem; font-weight: 700; line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: auto-phrase;
+  background: var(--g-gold); color: var(--g-navy);
+}
+.g-bar.c-navy  { background: var(--g-navy); color: #fff; }
+.g-bar.c-gold  { background: var(--g-gold); color: var(--g-navy); }
+.g-bar.c-teal  { background: var(--g-teal); color: #fff; }
+.g-bar.c-peak  { background: var(--g-peak); color: #fff; }
+.g-bar.c-sub   { background: #D3EEE8; color: #14584F; }
+.g-bar.c-blue  { background: #DCE7FB; color: #1F3F8F; }
+.g-bar.c-study {
+  background: repeating-linear-gradient(135deg, #EEF0F4 0 8px, #E4E7EE 8px 16px);
+  color: #4A5260; border: 1px dashed #B7BDC9;
+}
+.g-bar.c-violet { background: var(--c-violet); color: #fff; }
+
+/* 詳細テーブル（開閉） */
+.g-details {
+  margin: 12px 0 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: #fff;
+}
+.g-details > summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--color-primary);
+  list-style: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.g-details > summary::-webkit-details-marker { display: none; }
+.g-details > summary::before {
+  content: "＋"; display: inline-block; width: 1.2em; text-align: center;
+  color: var(--color-accent-ink); font-weight: 900;
+}
+.g-details[open] > summary::before { content: "－"; }
+.g-details > summary:focus-visible { outline: 3px solid rgba(200, 90, 50, 0.55); outline-offset: 2px; border-radius: 14px; }
+.g-details .compare-table-wrap { margin: 0 12px 14px; }
+.g-details .compare-table { min-width: 760px; font-size: 0.8rem; }
+.g-details .compare-table th, .g-details .compare-table td { padding: 10px 12px; }
+
+.gantt-note {
+  margin: 4px 0 28px !important;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+
+/* 情報源テーブル内のリスト */
+.compare-table--src td ul { margin: 0; padding-left: 1.2em; list-style: disc; }
+.compare-table--src td li { margin: 4px 0; display: list-item; }
+.compare-table--src td a { color: var(--color-accent-ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+
+/* 注意書き・ポイントボックス */
+.blog-article .blog-point {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--c-yellow);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin: 18px 0 24px;
+}
+
+/* ---------- スマホ・タブレット ---------- */
+@media (max-width: 768px) {
+  .gantt { --lw: 84px; --mw: 58px; margin-top: 20px; }
+  .gantt--wide { --mw: 92px; }
+  .g-pill { font-size: 0.66rem; padding: 5px 3px; }
+  .g-bar { font-size: 0.66rem; padding: 6px 7px; border-radius: 14px; }
+  .g-legend { font-size: 0.7rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .g-legend i { width: 18px; }
+  .g-details > summary { font-size: 0.85rem; padding: 11px 14px; }
+  .g-details .compare-table { min-width: 720px; font-size: 0.78rem; }
+
+  /* 情報源テーブルはカード化 */
+  .compare-table--src thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare-table--src, .compare-table--src tbody, .compare-table--src tr, .compare-table--src th, .compare-table--src td { display: block; width: 100%; }
+  .compare-table--src tbody tr { border-bottom: 8px solid var(--color-bg); padding-bottom: 4px; }
+  .compare-table--src tbody th { white-space: normal; }
+  .compare-table--src td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--color-accent-ink);
+    margin-bottom: 4px;
+  }
+}
