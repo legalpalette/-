@@ -357,7 +357,17 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
   line-height: 2.1;
   color: var(--color-text);
 }
+.lead-scroll {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.lead-scroll > span { display: inline; white-space: normal; }
 .lead-scroll .ch {
+  display: inline;
+  white-space: normal;
   color: rgba(31, 36, 45, 0.2);
   transition: color 0.45s ease;
 }
@@ -1005,7 +1015,8 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
 
 @media (max-width: 900px) {
   .hero-bottom { grid-template-columns: 1fr; gap: 28px; }
-  .section-head { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  .section-head { grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+  .section-head > * { min-width: 0; max-width: 100%; }
   .mv-grid, .values-grid, .firm-grid { grid-template-columns: 1fr; }
   .rv-grid { grid-template-columns: 1fr; gap: 22px; }
   .faq-layout { grid-template-columns: 1fr; gap: 36px; }
@@ -1015,7 +1026,7 @@ html.js-opening:not(.opening-reveal) .paint-text { animation-play-state: paused;
 @media (max-width: 768px) {
   /* 背景の巨大英字は画面幅内に収める */
   .bg-word { font-size: 14vw; right: 0; translate: calc(var(--p, 0) * -3vw) 0; }
-  .lead-scroll { font-size: 1.02rem; line-height: 2; }
+  .lead-scroll { font-size: 1rem; line-height: 1.9; padding: 0; line-break: strict; }
   .hero-jp { font-size: clamp(1.4rem, 6.2vw, 1.9rem); }
   .hero-tagline { font-size: 0.98rem; }
   .hero-lead { font-size: 0.95rem; }

@@ -332,8 +332,8 @@
 
     nodes.forEach(function (n, idx) {
       if (n.nodeType === 3) {
-        var s = n.textContent.replace(/\s+/g, ' ');
-        if (atLineStart) s = s.replace(/^ /, '');
+        // 日本語の文中に空白は不要（ソースの改行・インデント由来の隙間を消す）
+        var s = n.textContent.replace(/\s+/g, '');
         var next = nodes[idx + 1];
         if (!next || next.nodeName === 'BR') s = s.replace(/ $/, '');
         for (var i = 0; i < s.length; i++) {
